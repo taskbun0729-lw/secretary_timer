@@ -273,12 +273,13 @@
     }
 
     function getServerParts(date) {
-      const utcMs =
+      // date.getTime() はすでにUTC基準の時刻なので、
+      // サーバーのUTCオフセット（UTC-2）だけを加えます。
+      const serverMs =
         date.getTime() +
-        (date.getTimezoneOffset() * 60 * 1000) +
         (SERVER_UTC_OFFSET_HOURS * 60 * 60 * 1000);
 
-      const serverDate = new Date(utcMs);
+      const serverDate = new Date(serverMs);
 
       return {
         year: serverDate.getUTCFullYear(),
