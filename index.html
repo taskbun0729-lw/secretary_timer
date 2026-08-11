@@ -1,343 +1,47 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#ffffff" />
-  <title>長官 就任時間計算</title>
-  <style>
-    :root {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans",
-        "Yu Gothic", Meiryo, sans-serif;
-      color: #1f2937;
-      background: #f5f7fb;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      padding: 24px 16px;
-    }
-
-    .app {
-      width: 100%;
-      max-width: 460px;
-    }
-
-    h1 {
-      margin: 8px 0 24px;
-      text-align: center;
-      font-size: 1.6rem;
-    }
-
-    .card {
-      background: #fff;
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
-      margin-bottom: 16px;
-    }
-
-    .label {
-      font-size: 0.95rem;
-      font-weight: 700;
-      margin-bottom: 14px;
-      text-align: center;
-    }
-
-    .counter {
-      display: grid;
-      grid-template-columns: 64px 1fr 64px;
-      gap: 12px;
-      align-items: center;
-    }
-
-    .counter button {
-      width: 64px;
-      height: 56px;
-      border: 0;
-      border-radius: 14px;
-      font-size: 2rem;
-      cursor: pointer;
-      background: #eef2f7;
-      color: #111827;
-    }
-
-    .counter button:active {
-      transform: scale(0.97);
-    }
-
-    .number-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-width: 0;
-    }
-
-    .number-wrap input {
-      width: 90px;
-      height: 56px;
-      border: 1px solid #d1d5db;
-      border-radius: 14px;
-      text-align: center;
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: #111827;
-      background: #fff;
-    }
-
-    .unit {
-      font-size: 1rem;
-      white-space: nowrap;
-    }
-
-    .limit-note {
-      margin-top: 10px;
-      text-align: center;
-      color: #9ca3af;
-      font-size: 0.78rem;
-    }
-
-    .result-title {
-      text-align: center;
-      font-size: 0.95rem;
-      font-weight: 700;
-      margin-bottom: 16px;
-    }
-
-    .time-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px solid #eef0f3;
-    }
-
-    .time-row:last-of-type {
-      border-bottom: 0;
-    }
-
-    .time-label {
-      color: #6b7280;
-      font-size: 0.95rem;
-    }
-
-    .time-value {
-      text-align: right;
-      font-weight: 800;
-      font-size: 1.2rem;
-    }
-
-    .remaining {
-      margin-top: 18px;
-      padding: 14px;
-      background: #f3f4f6;
-      border-radius: 14px;
-      text-align: center;
-      font-size: 1.2rem;
-      font-weight: 800;
-    }
-
-    .now {
-      margin-top: 12px;
-      text-align: center;
-      color: #6b7280;
-      font-size: 0.85rem;
-    }
-
-    .note {
-      margin-top: 14px;
-      color: #6b7280;
-      font-size: 0.8rem;
-      line-height: 1.65;
-    }
-
-    .foot {
-      text-align: center;
-      color: #9ca3af;
-      font-size: 0.75rem;
-      margin-top: 10px;
-    }
-
-    @media (max-width: 360px) {
-      .counter {
-        grid-template-columns: 56px 1fr 56px;
-        gap: 8px;
-      }
-
-      .counter button {
-        width: 56px;
-      }
-
-      .card {
-        padding: 18px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>長官 就任時間計算</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;color:#1f2937;background:#f5f7fb}
+*{box-sizing:border-box} body{margin:0;min-height:100vh;padding:24px 16px}.app{width:100%;max-width:460px;margin:auto}
+h1{text-align:center;font-size:1.6rem;margin:8px 0 12px}.switch{text-align:center;margin-bottom:18px}.switch button{border:1px solid #d1d5db;background:#fff;padding:7px 14px;border-radius:999px;margin:0 3px}.switch .active{background:#1f2937;color:#fff}
+.card{background:#fff;border-radius:18px;padding:22px;box-shadow:0 8px 24px rgba(0,0,0,.07);margin-bottom:16px}
+.label,.result-title{text-align:center;font-weight:700;margin-bottom:14px}.counter{display:grid;grid-template-columns:64px 1fr 64px;gap:12px;align-items:center}
+.counter button{height:56px;border:0;border-radius:14px;font-size:2rem;background:#eef2f7}.number-wrap{display:flex;align-items:center;justify-content:center;gap:6px}
+input{width:90px;height:56px;border:1px solid #d1d5db;border-radius:14px;text-align:center;font-size:1.5rem;font-weight:700}.limit{text-align:center;color:#9ca3af;font-size:.78rem;margin-top:10px}
+.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eef0f3}.time-label{color:#6b7280}.value{font-weight:800;font-size:1.2rem;text-align:right}
+.remaining{margin-top:18px;padding:14px;background:#f3f4f6;border-radius:14px;text-align:center;font-size:1.2rem;font-weight:800}.now{text-align:center;color:#6b7280;font-size:.85rem;margin-top:12px}
+.note{margin-top:14px;color:#6b7280;font-size:.8rem;line-height:1.65}.foot{text-align:center;color:#9ca3af;font-size:.75rem}
+</style>
 </head>
-<body>
-  <main class="app">
-    <h1>長官 就任時間計算</h1>
-
-    <section class="card">
-      <div class="label">あなたより前に並んでいる人数</div>
-      <div class="counter">
-        <button type="button" id="minus" aria-label="1人減らす">−</button>
-
-        <div class="number-wrap">
-          <input
-            id="people"
-            type="number"
-            inputmode="numeric"
-            min="0"
-            max="100"
-            step="1"
-            value="0"
-            aria-label="待ち人数"
-          />
-          <span class="unit">人</span>
-        </div>
-
-        <button type="button" id="plus" aria-label="1人増やす">＋</button>
-      </div>
-      <div class="limit-note">最大100人</div>
-    </section>
-
-    <section class="card">
-      <div class="result-title">就任予定時刻</div>
-
-      <div class="time-row">
-        <div class="time-label">現地時間</div>
-        <div class="time-value" id="localTime">--:--ごろ</div>
-      </div>
-
-      <div class="time-row">
-        <div class="time-label">サーバー時間</div>
-        <div class="time-value" id="serverTime">--:--ごろ</div>
-      </div>
-
-      <div class="remaining" id="remaining">あと約0分</div>
-
-      <div class="now" id="currentTime">現在時刻 --:--</div>
-
-      <div class="note">
-        ※1人5分として現在時刻から計算しています。<br />
-        ※表示時刻は目安です。実際の交代状況によって前後します。
-      </div>
-    </section>
-
-    <div class="foot">Last War 長官待ち時間計算</div>
-  </main>
-
-  <script>
-    const MINUTES_PER_PERSON = 5;
-
-    // Last War のサーバー時間は UTC-2 として計算します。
-    // 日本時間（UTC+9）なら、サーバー時間は11時間前になります。
-    const SERVER_UTC_OFFSET_HOURS = -2;
-
-    const peopleInput = document.getElementById("people");
-    const minusButton = document.getElementById("minus");
-    const plusButton = document.getElementById("plus");
-    const localTimeEl = document.getElementById("localTime");
-    const serverTimeEl = document.getElementById("serverTime");
-    const remainingEl = document.getElementById("remaining");
-    const currentTimeEl = document.getElementById("currentTime");
-
-    function sanitizePeople() {
-      let value = parseInt(peopleInput.value, 10);
-      if (Number.isNaN(value) || value < 0) value = 0;
-      if (value > 100) value = 100;
-      peopleInput.value = value;
-      return value;
-    }
-
-    function formatLocalTime(target, now) {
-      const isNextDay =
-        target.getFullYear() !== now.getFullYear() ||
-        target.getMonth() !== now.getMonth() ||
-        target.getDate() !== now.getDate();
-
-      const hh = String(target.getHours()).padStart(2, "0");
-      const mm = String(target.getMinutes()).padStart(2, "0");
-
-      return `${isNextDay ? "翌日 " : ""}${hh}:${mm}ごろ`;
-    }
-
-    function getServerParts(date) {
-      // date.getTime() はすでにUTC基準の時刻なので、
-      // サーバーのUTCオフセット（UTC-2）だけを加えます。
-      const serverMs =
-        date.getTime() +
-        (SERVER_UTC_OFFSET_HOURS * 60 * 60 * 1000);
-
-      const serverDate = new Date(serverMs);
-
-      return {
-        year: serverDate.getUTCFullYear(),
-        month: serverDate.getUTCMonth(),
-        date: serverDate.getUTCDate(),
-        hours: serverDate.getUTCHours(),
-        minutes: serverDate.getUTCMinutes()
-      };
-    }
-
-    function formatServerTime(target, now) {
-      const targetServer = getServerParts(target);
-      const nowServer = getServerParts(now);
-
-      const isNextDay =
-        targetServer.year !== nowServer.year ||
-        targetServer.month !== nowServer.month ||
-        targetServer.date !== nowServer.date;
-
-      const hh = String(targetServer.hours).padStart(2, "0");
-      const mm = String(targetServer.minutes).padStart(2, "0");
-
-      return `${isNextDay ? "翌日 " : ""}${hh}:${mm}ごろ`;
-    }
-
-    function update() {
-      const people = sanitizePeople();
-      const now = new Date();
-      const waitMinutes = people * MINUTES_PER_PERSON;
-      const target = new Date(now.getTime() + waitMinutes * 60 * 1000);
-
-      localTimeEl.textContent = formatLocalTime(target, now);
-      serverTimeEl.textContent = formatServerTime(target, now);
-      remainingEl.textContent =
-        waitMinutes === 0 ? "待ち時間 約0分" : `あと約${waitMinutes}分`;
-
-      const currentHH = String(now.getHours()).padStart(2, "0");
-      const currentMM = String(now.getMinutes()).padStart(2, "0");
-      currentTimeEl.textContent = `現在時刻 ${currentHH}:${currentMM}`;
-    }
-
-    minusButton.addEventListener("click", () => {
-      const value = sanitizePeople();
-      peopleInput.value = Math.max(0, value - 1);
-      update();
-    });
-
-    plusButton.addEventListener("click", () => {
-      const value = sanitizePeople();
-      peopleInput.value = Math.min(100, value + 1);
-      update();
-    });
-
-    peopleInput.addEventListener("input", update);
-    peopleInput.addEventListener("change", update);
-
-    update();
-    setInterval(update, 30 * 1000);
-  </script>
-</body>
-</html>
+<body><main class="app">
+<h1 id="title">長官 就任時間計算</h1>
+<div class="switch"><button id="ja" class="active">日本語</button><button id="en">English</button></div>
+<section class="card"><div class="label" id="queue">あなたより前に並んでいる人数</div>
+<div class="counter"><button id="minus">−</button><div class="number-wrap"><input id="people" type="number" inputmode="numeric" min="0" max="100" value="0"><span id="unit">人</span></div><button id="plus">＋</button></div>
+<div class="limit" id="limit">最大100人</div></section>
+<section class="card"><div class="result-title" id="result">就任予定時刻</div>
+<div class="row"><span class="time-label" id="localLabel">現地時間</span><span class="value" id="local">--:--ごろ</span></div>
+<div class="row"><span class="time-label" id="serverLabel">サーバー時間</span><span class="value" id="server">--:--ごろ</span></div>
+<div class="remaining" id="remaining">待ち時間 約0分</div><div class="now" id="now">現在時刻 --:--</div>
+<div class="note"><span id="note1">※1人5分として現在時刻から計算しています。</span><br><span id="note2">※表示時刻は目安です。実際の交代状況によって前後します。</span></div></section>
+<div class="foot" id="foot">Last War 長官待ち時間計算</div></main>
+<script>
+const OFFSET=-2, PER=5;
+let lang="ja";
+const T={
+ja:{title:"長官 就任時間計算",queue:"あなたより前に並んでいる人数",unit:"人",limit:"最大100人",result:"就任予定時刻",local:"現地時間",server:"サーバー時間",tomorrow:"翌日 ",around:"ごろ",zero:"待ち時間 約0分",remain:m=>`あと約${m}分`,now:t=>`現在時刻 ${t}`,note1:"※1人5分として現在時刻から計算しています。",note2:"※表示時刻は目安です。実際の交代状況によって前後します。",foot:"Last War 長官待ち時間計算"},
+en:{title:"Secretary Appointment Time",queue:"People ahead of you",unit:"",limit:"Maximum 100",result:"Estimated appointment time",local:"Local time",server:"Server time",tomorrow:"Tomorrow ",around:"",zero:"Estimated wait: 0 min",remain:m=>`About ${m} min remaining`,now:t=>`Current time ${t}`,note1:"Calculated from the current time at 5 minutes per person.",note2:"Times are estimates and may vary depending on actual changes.",foot:"Last War Secretary Wait Time Calculator"}
+};
+const $=id=>document.getElementById(id);
+function n(){let v=parseInt($("people").value)||0;v=Math.max(0,Math.min(100,v));$("people").value=v;return v}
+function localFmt(d,now){let next=d.toDateString()!=now.toDateString(),h=String(d.getHours()).padStart(2,"0"),m=String(d.getMinutes()).padStart(2,"0");return `${next?T[lang].tomorrow:""}${h}:${m}${T[lang].around}`}
+function sp(d){let x=new Date(d.getTime()+OFFSET*3600000);return [x.getUTCFullYear(),x.getUTCMonth(),x.getUTCDate(),x.getUTCHours(),x.getUTCMinutes()]}
+function serverFmt(d,now){let a=sp(d),b=sp(now),next=a.slice(0,3).join()!=b.slice(0,3).join();return `${next?T[lang].tomorrow:""}${String(a[3]).padStart(2,"0")}:${String(a[4]).padStart(2,"0")}${T[lang].around}`}
+function update(){let p=n(),w=p*PER,now=new Date(),target=new Date(now.getTime()+w*60000),t=T[lang];$("local").textContent=localFmt(target,now);$("server").textContent=serverFmt(target,now);$("remaining").textContent=w?t.remain(w):t.zero;$("now").textContent=t.now(`${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`)}
+function setLang(x){lang=x;document.documentElement.lang=x;let t=T[x];["title","queue","limit","result","foot"].forEach(k=>$(k).textContent=t[k]);$("unit").textContent=t.unit;$("localLabel").textContent=t.local;$("serverLabel").textContent=t.server;$("note1").textContent=t.note1;$("note2").textContent=t.note2;$("ja").classList.toggle("active",x=="ja");$("en").classList.toggle("active",x=="en");document.title=t.title;update()}
+$("minus").onclick=()=>{$("people").value=Math.max(0,n()-1);update()};$("plus").onclick=()=>{$("people").value=Math.min(100,n()+1);update()};$("people").oninput=update;$("ja").onclick=()=>setLang("ja");$("en").onclick=()=>setLang("en");setLang("ja");setInterval(update,30000);
+</script></body></html>
